@@ -53,6 +53,16 @@ nav .wrap{position:relative;display:flex;align-items:center;gap:14px;padding:10p
 .links{display:flex;gap:2px 16px;margin-left:auto;flex-wrap:wrap;font-size:15px;font-weight:600}
 .links a{text-decoration:none;padding:10px 2px;color:var(--soft);white-space:nowrap}.links a:hover{color:var(--ink)}
 .links a[aria-current=page]{color:var(--blue)}
+.area-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;font:700 14px Montserrat,sans-serif;flex:none;margin-left:6px}.area-btn svg{width:18px;height:18px;color:var(--yel)}.area-btn:hover{background:var(--blue)}
+[data-modo=escuro] .area-btn{background:var(--blue)}
+/* área do cliente */
+.login-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,5vw,64px);align-items:center}
+.login{background:#fff;color:#0c1733;border-radius:24px;padding:clamp(26px,4vw,40px);box-shadow:0 30px 70px -30px rgba(0,0,0,.6);text-align:center}
+.login img{width:min(260px,80%);height:auto;margin:0 auto 6px;display:block}
+.login h2{font-size:28px;margin-top:8px}.login p{color:#53607e;margin-top:8px}
+.login .btn{width:100%;margin-top:22px;min-height:54px;font-size:16px}
+.login .small{font-size:14px;margin-top:14px}.login .small a{color:#1d4fd8;font-weight:700}
+.lista-area{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}.lista-area li{display:flex;gap:10px;align-items:flex-start;color:#dbe4ff}.lista-area svg{width:22px;height:22px;color:var(--yel);flex:none}
 .ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
 .ic svg{width:20px;height:20px}.sol{display:none}[data-modo=escuro] .sol{display:block}[data-modo=escuro] .lua{display:none}
 #menu{display:none}
@@ -163,9 +173,9 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 footer{border-top:1px solid var(--line);margin-top:clamp(40px,6vw,80px)}
 footer .wrap{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center;padding:28px max(5vw,16px) 84px;font-size:15px;color:var(--soft)}
 .credito{width:100%;font-size:13px;padding-top:14px;border-top:1px solid var(--line)}.credito a{color:var(--blue);font-weight:700;text-decoration:none}.credito a:hover{text-decoration:underline}
-@media(max-width:1100px){#menu{display:grid}nav .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,16px) 14px}nav.open .links{display:flex}nav .links a{font-size:17px;padding:12px 0}.modo{margin-left:auto}}
-@media(max-width:900px){.hero,.calc,.about,.contact,.svc,.versus{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.steps,form,.kpis{grid-template-columns:minmax(0,1fr)}.brand small{display:none}}
+@media(max-width:1100px){.area-btn{margin-left:auto}.area-btn+.modo{margin-left:0}#menu{display:grid}nav .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,16px) 14px}nav.open .links{display:flex}nav .links a{font-size:17px;padding:12px 0}.modo{margin-left:auto}}
+@media(max-width:900px){.login-wrap{grid-template-columns:minmax(0,1fr)}.hero,.calc,.about,.contact,.svc,.versus{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.area-btn span{display:none}.area-btn{padding:0 12px}.steps,form,.kpis{grid-template-columns:minmax(0,1fr)}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){.view{animation:none}.card,.btn,.meter i,.wa span{transition:none}}
 </style>
 </head>
@@ -183,6 +193,7 @@ footer .wrap{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center;paddin
   <div class="links" id="links">
     <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#calculadora-mei">Calculadora MEI</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
   </div>
+  <a class="area-btn" href="#area-do-cliente" aria-label="Área do Cliente" title="Área do Cliente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Área do Cliente</span></a>
   <button class="ic modo" id="modo" type="button" aria-label="Alternar modo claro e escuro" title="Claro / escuro"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
   <button class="ic" id="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
@@ -331,6 +342,31 @@ footer .wrap{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center;paddin
   </section>
 </div>
 
+<!-- ============ ÁREA DO CLIENTE ============ -->
+<div class="view" data-view="area-do-cliente" data-title="Área do Cliente | Renó Soluções Contábeis" hidden>
+  <section class="band navyband"><div class="wrap login-wrap">
+    <div>
+      <span class="pill">Exclusivo para clientes Renó</span>
+      <h1>Área do <span class="hl">Cliente</span></h1>
+      <p class="lead" style="margin-top:16px">Tudo da sua empresa em um só lugar, a qualquer hora.</p>
+      <ul class="lista-area">
+        <li><svg><use href="#chk"/></svg>Guias para pagar (DAS, DARF e parcelamentos)</li>
+        <li><svg><use href="#chk"/></svg>Documentos e arquivos da sua empresa</li>
+        <li><svg><use href="#chk"/></svg>Certidões negativas (CNDs) sempre à mão</li>
+        <li><svg><use href="#chk"/></svg>Solicitações direto para a Renó</li>
+      </ul>
+    </div>
+    <div class="login">
+      <img src="assets/logo/reno-logo-horizontal.png" alt="Renó Soluções Contábeis">
+      <h2>Área do Cliente</h2>
+      <p>Acesse para consultar guias, documentos e certidões.</p>
+      <a class="btn" href="https://painel-empresas.com.br/?h=7a32236dcd40719aad9201d616167b65" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Entrar na Área do Cliente</a>
+      <p class="small">Use o mesmo login e senha do aplicativo.</p>
+      <p class="small">Ainda não tem acesso ou esqueceu a senha? <a class="wa-link" href="#contato">Fale com a Renó</a></p>
+    </div>
+  </div></section>
+</div>
+
 <!-- ============ CONTATO ============ -->
 <div class="view" data-view="contato" data-title="Contato | Renó Soluções Contábeis" hidden>
   <section class="band"><div class="wrap contact navyband">
@@ -359,6 +395,7 @@ footer .wrap{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center;paddin
   <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#marca"/></svg><span><b>RENÓ</b><small>Soluções Contábeis</small></span></a>
   <div class="social" aria-label="Redes sociais"></div>
   <span style="margin-left:auto">Contabilidade sem complicação · MEI | Simples Nacional</span>
+  <a href="#area-do-cliente" style="font-weight:700;color:var(--blue)">Área do Cliente</a>
   <span class="credito">Desenvolvido pela <a href="https://grovan.com.br">Grovan</a></span>
 </div></footer>
 
@@ -369,6 +406,7 @@ footer .wrap{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center;paddin
 {
 /* Desenvolvido pela Grovan | https://grovan.com.br */
 /* ===== CONFIGURAÇÃO ===== */
+const AREA_CLIENTE='https://painel-empresas.com.br/?h=7a32236dcd40719aad9201d616167b65'; // portal de login dos clientes da Renó
 const WHATSAPP='554820123506';           // do linktree da Renó
 const LIMITE_MEI=81000;                  // limite anual do MEI em 2026
 const REDES=[
